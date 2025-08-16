@@ -1,0 +1,19 @@
+const express = require('express');
+const port = 3000;
+const app = express();
+
+app.get('/name/:user_name', function(req,res){
+    res.status(200);
+    res.set('Content-type', 'text/html');
+    res.end('<html><body>' + '<h1> Hello '+ req.params.user_name + '</h1>' + 
+            '</body></html>'
+     );
+});
+
+app.get('*', function(req,res){
+    res.end('Hello world');
+})
+
+app.listen(port, function(){
+    console.log('The server is runnning on port ', port);
+});
